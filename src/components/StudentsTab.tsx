@@ -360,20 +360,20 @@ export default function StudentsTab({
 ${partsText}
 
 2. DO OBJETO
-Por meio deste instrumento, o(a) AUTORIZADOR(A) concede à INSTITUIÇÃO, a título gratuito/oneroso, em caráter definitivo, irrevogável e irretratável, o direito de uso de sua imagem, nome, voz, depoimentos e trabalhos desenvolvidos em ambiente físico ou virtual. [1, 2, 3]
+Por meio deste instrumento, o(a) AUTORIZADOR(A) concede à INSTITUIÇÃO, a título gratuito/oneroso, em caráter definitivo, irrevogável e irretratável, o direito de uso de sua imagem, nome, voz, depoimentos e trabalhos desenvolvidos em ambiente físico ou virtual.
 
 3. DA FINALIDADE E VEICULAÇÃO
-A imagem captada (por meio de fotografias, filmagens, gravações de aulas ao vivo ou presenciais, transmissões e capturas de tela) será utilizada pela INSTITUIÇÃO exclusivamente para os seguintes fins: [1]
-• Comercial e Institucional: Divulgação de cursos, portfólios e campanhas promocionais em redes sociais (Instagram, YouTube, Facebook, LinkedIn, TikTok, etc.), sites, catálogos, e-mails e materiais impressos. [1, 2]
-• Educacional: Disponibilização de aulas gravadas e materiais didáticos aos próprios alunos da plataforma/turma em ambiente restrito ou público. [1]
+A imagem captada (por meio de fotografias, filmagens, gravações de aulas ao vivo ou presenciais, transmissões e capturas de tela) será utilizada pela INSTITUIÇÃO exclusivamente para os seguintes fins:
+• Comercial e Institucional: Divulgação de cursos, portfólios e campanhas promocionais em redes sociais (Instagram, YouTube, Facebook, LinkedIn, TikTok, etc.), sites, catálogos, e-mails e materiais impressos.
+• Educacional: Disponibilização de aulas gravadas e materiais didáticos aos próprios alunos da plataforma/turma em ambiente restrito ou público.
 
 4. DAS CONDIÇÕES GERAIS
-• Prazo de Utilização: A presente autorização é concedida pelo prazo de ${termDuration || "tempo indeterminado"}, a contar da data de assinatura deste termo. [1, 2]
-• Território: O uso da imagem é autorizado para veiculação em todo o território nacional e no exterior. [1, 2]
-• Restrições de Uso: É expressamente proibido à INSTITUIÇÃO o uso das imagens para fins que violem a moral, os bons costumes ou que causem danos à honra, à imagem e à reputação do(a) AUTORIZADOR(A). [1]
+• Prazo de Utilização: A presente autorização é concedida pelo prazo de ${termDuration || "tempo indeterminado"}, a contar da data de assinatura deste termo.
+• Território: O uso da imagem é autorizado para veiculação em todo o território nacional e no exterior.
+• Restrições de Uso: É expressamente proibido à INSTITUIÇÃO o uso das imagens para fins que violem a moral, os bons costumes ou que causem danos à honra, à imagem e à reputação do(a) AUTORIZADOR(A).
 
 5. DA PROTEÇÃO DE DADOS (LGPD)
-A INSTITUIÇÃO compromete-se a tratar os dados pessoais (imagem, voz e nome) coletados nos termos da Lei nº 13.709/2018 (LGPD), garantindo sua segurança e privacidade. O(a) AUTORIZADOR(A) fica ciente de que pode solicitar a revogação desta autorização a qualquer momento, mediante solicitação formal por escrito enviada para o e-mail: ${termLgpdEmail || "lgpd@se.df.gov.br"}. [1, 2]
+A INSTITUIÇÃO compromete-se a tratar os dados pessoais (imagem, voz e nome) coletados nos termos da Lei nº 13.709/2018 (LGPD), garantindo sua segurança e privacidade. O(a) AUTORIZADOR(A) fica ciente de que pode solicitar a revogação desta autorização a qualquer momento, mediante solicitação formal por escrito enviada para o e-mail: ${termLgpdEmail || "lgpd@se.df.gov.br"}.
 
 6. DO FORO
 Para dirimir quaisquer controvérsias oriundas deste termo, as partes elegem o foro da Comarca de ${termForoCity} - ${termForoState}, renunciando a qualquer outro, por mais privilegiado que seja.`;
@@ -1974,7 +1974,7 @@ Para dirimir quaisquer controvérsias oriundas deste termo, as partes elegem o f
 
               {filteredStudents.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="text-center py-12 text-slate-400">
+                  <td colSpan={7} className="text-center py-12 text-slate-400">
                     <User className="w-12 h-12 mx-auto text-slate-300 mb-2" />
                     <p className="font-bold text-slate-600 text-sm">Nenhum aluno encontrado</p>
                     <p className="text-xs text-slate-400 mt-1">Refine a busca ou clique em 'Cadastrar Aluno' para iniciar.</p>
@@ -2279,7 +2279,7 @@ Para dirimir quaisquer controvérsias oriundas deste termo, as partes elegem o f
                   className="rounded border-blue-300 text-blue-600 focus:ring-blue-500 w-4 h-4 mt-0.5"
                 />
                 <label htmlFor="image-consent-add-modal" className="text-xs text-slate-600 cursor-pointer leading-relaxed">
-                  <strong>Autorização de Imagem:</strong> Autorizo gratuitamente a instituição a utilizar minha imagem/voz (or do menor) em todas as plataformas, filmagens, fotografias e mídias institucionais.
+                  <strong>Autorização de Imagem:</strong> Autorizo gratuitamente a instituição a utilizar minha imagem/voz (ou do menor) em todas as plataformas, filmagens, fotografias e mídias institucionais.
                 </label>
               </div>
 
