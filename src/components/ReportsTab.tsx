@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Course, Student, Session, AttendanceStatus, AttendanceRecord, Institution } from "../types";
-import { Search, Filter, BookOpen, Calendar, Edit3, Trash2, Check, X, FileSpreadsheet, Printer, Download, ArrowLeft, ChevronDown, ChevronUp, FileText } from "lucide-react";
+import { Search, Filter, BookOpen, Calendar, Edit3, Trash2, Check, X, FileSpreadsheet, Printer, Download, ArrowLeft, ChevronDown, ChevronUp, FileText, Clock } from "lucide-react";
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 
@@ -172,6 +172,8 @@ export default function ReportsTab({ courses, students, sessions, institution, o
   const [editedRecords, setEditedRecords] = useState<Record<string, { status: AttendanceStatus; notes: string }>>({});
   const [editedTitle, setEditedTitle] = useState("");
   const [editedDate, setEditedDate] = useState("");
+  const [editedStartTime, setEditedStartTime] = useState("");
+  const [editedEndTime, setEditedEndTime] = useState("");
 
   // Filters Past Sessions List
   const filteredSessions = sessions.filter(session => {
@@ -196,6 +198,8 @@ export default function ReportsTab({ courses, students, sessions, institution, o
     setEditingSession(session);
     setEditedTitle(session.title);
     setEditedDate(session.date);
+    setEditedStartTime(session.startTime || "");
+    setEditedEndTime(session.endTime || "");
     
     // Map current records
     const recordsMap: Record<string, { status: AttendanceStatus; notes: string }> = {};
@@ -248,7 +252,9 @@ export default function ReportsTab({ courses, students, sessions, institution, o
       ...editingSession,
       title: editedTitle.toUpperCase().trim(),
       date: editedDate,
-      records: updatedRecords
+      records: updatedRecords,
+      startTime: editedStartTime || undefined,
+      endTime: editedEndTime || undefined
     };
 
     onUpdateSession(updatedSession);
@@ -1759,6 +1765,15 @@ export default function ReportsTab({ courses, students, sessions, institution, o
                     <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
                       {course?.name || "Curso Removido"}
                     </span>
+                    {session.startTime && session.endTime && (
+                      <>
+                        <span className="text-slate-300">•</span>
+                        <span className="text-xs font-semibold text-slate-500 flex items-center gap-1 bg-slate-50 px-2 py-0.5 rounded border border-slate-100">
+                          <Clock className="w-3.5 h-3.5 text-slate-400" />
+                          {session.startTime} - {session.endTime}
+                        </span>
+                      </>
+                    )}
                   </div>
                   <h3 className="text-base font-bold text-slate-800 font-display truncate">
                     {session.title}
@@ -1801,8 +1816,8 @@ export default function ReportsTab({ courses, students, sessions, institution, o
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div className="space-y-1">
+                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4">
+                        <div className="space-y-1 sm:col-span-1">
                           <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Data da Aula</label>
                           <input
                             type="date"
@@ -1818,6 +1833,24 @@ export default function ReportsTab({ courses, students, sessions, institution, o
                             value={editedTitle}
                             onChange={e => setEditedTitle(e.target.value)}
                             className="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-blue-500 bg-white"
+                          />
+                        </div>
+                        <div className="space-y-1 sm:col-span-1">
+                          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Início</label>
+                          <input
+                            type="time"
+                            value={editedStartTime}
+                            onChange={e => setEditedStartTime(e.target.value)}
+                            className="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-blue-500 bg-white font-semibold text-slate-700"
+                          />
+                        </div>
+                        <div className="space-y-1 sm:col-span-1">
+                          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Término</label>
+                          <input
+                            type="time"
+                            value={editedEndTime}
+                            onChange={e => setEditedEndTime(e.target.value)}
+                            className="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-blue-500 bg-white font-semibold text-slate-700"
                           />
                         </div>
                       </div>

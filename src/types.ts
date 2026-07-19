@@ -14,6 +14,8 @@ export interface Course {
   sponsor2Logo?: string; // base64 string
   sponsor3Name?: string;
   sponsor3Logo?: string; // base64 string
+  startTime?: string; // default start time (e.g. "19:00")
+  endTime?: string; // default end time (e.g. "22:00")
 }
 
 export interface Student {
@@ -89,6 +91,8 @@ export interface Session {
   date: string; // YYYY-MM-DD
   title: string; // Theme/Topic of the class
   records: AttendanceRecord[];
+  startTime?: string; // actual/recorded start time
+  endTime?: string; // actual/recorded end time
 }
 
 export interface SystemOperator {

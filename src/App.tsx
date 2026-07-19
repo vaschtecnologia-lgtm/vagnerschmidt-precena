@@ -8,6 +8,7 @@ import AttendanceTab from "./components/AttendanceTab";
 import ReportsTab from "./components/ReportsTab";
 import TeachersTab from "./components/TeachersTab";
 import EnrollmentsTab from "./components/EnrollmentsTab";
+import SchedulesTab from "./components/SchedulesTab";
 import { 
   GraduationCap, 
   BookOpen, 
@@ -896,6 +897,19 @@ export default function App() {
           </button>
 
           <button
+            id="nav-tab-horarios"
+            onClick={() => handleNavigate("horarios")}
+            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-semibold tracking-wide transition-all duration-150 text-left ${
+              currentTab === "horarios"
+                ? "bg-blue-600/90 text-white shadow-xs"
+                : "hover:bg-slate-800 hover:text-slate-100"
+            }`}
+          >
+            <Clock className="w-4 h-4" />
+            Configuração de Horários
+          </button>
+
+          <button
             id="nav-tab-relatorios"
             onClick={() => handleNavigate("relatorios")}
             className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-semibold tracking-wide transition-all duration-150 text-left ${
@@ -1060,6 +1074,14 @@ export default function App() {
             Lançar Presença
           </button>
           <button
+            onClick={() => handleNavigate("horarios")}
+            className={`w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-left transition-colors ${
+              currentTab === "horarios" ? "bg-blue-600 text-white" : "text-slate-300 hover:bg-slate-800"
+            }`}
+          >
+            Configuração de Horários
+          </button>
+          <button
             onClick={() => handleNavigate("relatorios")}
             className={`w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-left transition-colors ${
               currentTab === "relatorios" ? "bg-blue-600 text-white" : "text-slate-300 hover:bg-slate-800"
@@ -1187,6 +1209,13 @@ export default function App() {
                 onSaveSession={handleSaveSession}
                 onSaveMultipleSessions={handleSaveMultipleSessions}
                 onNavigate={handleNavigate}
+              />
+            )}
+
+            {currentTab === "horarios" && (
+              <SchedulesTab
+                courses={courses}
+                onEditCourse={handleEditCourse}
               />
             )}
 

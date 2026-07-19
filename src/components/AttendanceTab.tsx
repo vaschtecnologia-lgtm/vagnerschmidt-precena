@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Course, Student, Session, AttendanceStatus, AttendanceRecord, Institution } from "../types";
-import { CheckCircle2, ChevronRight, ChevronLeft, Calendar, BookOpen, FileText, Check, AlertCircle, RefreshCw, Sparkles, CalendarRange, Info, Download, Printer } from "lucide-react";
+import { CheckCircle2, ChevronRight, ChevronLeft, Calendar, BookOpen, FileText, Check, AlertCircle, RefreshCw, Sparkles, CalendarRange, Info, Download, Printer, Clock } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
@@ -23,6 +23,8 @@ export default function AttendanceTab({ courses, students, sessions, institution
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
   const [sessionDate, setSessionDate] = useState("");
   const [sessionTitle, setSessionTitle] = useState("");
+  const [sessionStartTime, setSessionStartTime] = useState("");
+  const [sessionEndTime, setSessionEndTime] = useState("");
   
   // Student list enrolled in the selected course
   const [enrolledStudents, setEnrolledStudents] = useState<Student[]>([]);
@@ -85,6 +87,8 @@ export default function AttendanceTab({ courses, students, sessions, institution
 
       // Give a default topic suggestion
       setSessionTitle(`Aula de ${selectedCourse.name} - ${new Date().toLocaleDateString("pt-BR")}`);
+      setSessionStartTime(selectedCourse.startTime || "");
+      setSessionEndTime(selectedCourse.endTime || "");
 
       // Pre-populate period fields from course schedule & dates
       setPeriodStartDate(selectedCourse.startDate || "");
@@ -584,7 +588,9 @@ export default function AttendanceTab({ courses, students, sessions, institution
       courseId: selectedCourse.id,
       date: sessionDate,
       title: sessionTitle.trim(),
-      records: recordsList
+      records: recordsList,
+      startTime: sessionStartTime || undefined,
+      endTime: sessionEndTime || undefined
     };
 
     onSaveSession(newSession);
@@ -648,7 +654,9 @@ export default function AttendanceTab({ courses, students, sessions, institution
         courseId: selectedCourse.id,
         date: dateStr,
         title: `${batchTopicPrefix.trim().toUpperCase()} (${formattedDate})`,
-        records: defaultRecords
+        records: defaultRecords,
+        startTime: sessionStartTime || undefined,
+        endTime: sessionEndTime || undefined
       };
       
       onSaveSession(batchSession);
@@ -753,7 +761,8 @@ export default function AttendanceTab({ courses, students, sessions, institution
       doc.text("Data Realização:", 15, infoY);
       doc.setFont("helvetica", "normal");
       const dateStr = sessionDate ? new Date(sessionDate + "T00:00:00").toLocaleDateString("pt-BR") : new Date().toLocaleDateString("pt-BR");
-      doc.text(dateStr, 45, infoY);
+      const timeStr = sessionStartTime && sessionEndTime ? ` (${sessionStartTime} - ${sessionEndTime})` : "";
+      doc.text(dateStr + timeStr, 45, infoY);
 
       doc.setFont("helvetica", "bold");
       doc.text("Faltas (F):", 115, infoY);
@@ -1046,7 +1055,7 @@ export default function AttendanceTab({ courses, students, sessions, institution
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4 pt-2">
                     <div className="space-y-1 md:col-span-1">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> Data da Aula</label>
                       <input
@@ -1057,7 +1066,7 @@ export default function AttendanceTab({ courses, students, sessions, institution
                         className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-blue-500"
                       />
                     </div>
-                    <div className="space-y-1 md:col-span-2">
+                    <div className="space-y-1 md:col-span-3">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1"><FileText className="w-3.5 h-3.5" /> Tema / Conteúdo da Aula *</label>
                       <input
                         type="text"
@@ -1067,6 +1076,37 @@ export default function AttendanceTab({ courses, students, sessions, institution
                         placeholder="Ex: Aula 08 - Integração com Banco de Dados e Migrações"
                         className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-blue-500"
                       />
+                    </div>
+                    <div className="space-y-1 md:col-span-1">
+                      <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> Início da Aula</label>
+                      <input
+                        type="time"
+                        value={sessionStartTime}
+                        onChange={e => setSessionStartTime(e.target.value)}
+                        className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-blue-500 font-semibold text-slate-700"
+                      />
+                    </div>
+                    <div className="space-y-1 md:col-span-1">
+                      <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> Término da Aula</label>
+                      <input
+                        type="time"
+                        value={sessionEndTime}
+                        onChange={e => setSessionEndTime(e.target.value)}
+                        className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-blue-500 font-semibold text-slate-700"
+                      />
+                    </div>
+                    <div className="md:col-span-2 flex items-center pt-4">
+                      {selectedCourse.startTime && selectedCourse.endTime ? (
+                        <div className="text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-100/60 px-3 py-1.5 rounded-xl flex items-center gap-1.5 w-full font-medium">
+                          <Sparkles className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                          <span>Preenchido com o horário padrão ({selectedCourse.startTime} às {selectedCourse.endTime}).</span>
+                        </div>
+                      ) : (
+                        <div className="text-[10px] text-amber-700 bg-amber-50 border border-amber-100/60 px-3 py-1.5 rounded-xl flex items-center gap-1.5 w-full font-medium">
+                          <Info className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                          <span>Sem horário padrão definido para esta disciplina.</span>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
