@@ -1,0 +1,6 @@
+{
+  "name": "Controle de Presença",
+  "description": "Sistema completo para controle de lista de presença de alunos em cursos e disciplinas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&family=Fira+Code:wght@300..700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-mono: "Fira Code", monospace;
+}
+
+/* Base style adjustments */
+body, input, textarea, select, button, option {
+  text-transform: uppercase;
+}
+body {
+  font-family: var(--font-sans);
+  background-color: #fcfdfc;
+  color: #1e293b;
+}
+
+/* ==========================================================================
+   DARK THEME SYSTEM DEFINITIONS
+   ========================================================================== */
+
+/* Dark Mode core settings */
+.dark {
+  color-scheme: dark;
+}
+
+/* Base Body Dark Style */
+.dark body {
+  background-color: #090d16 !important;
+  color: #e2e8f0 !important;
+}
+
+/* Custom scrollbars in dark mode */
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Main layouts and general cards override */
+.dark .bg-slate-50,
+.dark .min-h-screen.bg-slate-50 {
+  background-color: #090d16 !important;
+}
+
+.dark .bg-white,
+.dark .bg-slate-50\/50,
+.dark .bg-white\/80 {
+  background-color: #111827 !important;
+}
+
+/* Text color overrides */
+.dark .text-slate-900,
+.dark .text-slate-850,
+.dark .text-slate-800 {
+  color: #f8fafc !important;
+}
+
+.dark .text-slate-750,
+.dark .text-slate-700,
+.dark .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+.dark .text-slate-500,
+.dark .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+/* Borders and dividers */
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-300\/50,
+.dark .border-slate-200\/60,
+.dark .border-slate-100\/50,
+.dark .border-slate-200\/80 {
+  border-color: #1f2937 !important;
+}
+
+.dark .divide-slate-100 > * + *,
+.dark .divide-slate-200 > * + * {
+  border-color: #1f2937 !important;
+}
+
+/* Specific slate backgrounds (badges, list-items) */
+.dark .bg-slate-50,
+.dark .bg-slate-100,
+.dark .bg-slate-100\/50,
+.dark .bg-slate-100\/80,
+.dark .bg-slate-50\/80 {
+  background-color: #1e293b !important;
+}
+
+/* Table zebra striping and headers */
+.dark .bg-slate-50\/70,
+.dark .bg-slate-50\/30,
+.dark .bg-slate-50\/40,
+.dark .bg-slate-100\/30 {
+  background-color: #1e293b !important;
+}
+
+.dark tr.bg-slate-50\/50,
+.dark .even\:bg-slate-50\/50:nth-child(even),
+.dark tr:nth-child(even) {
+  background-color: #161f30 !important;
+}
+
+/* Active navigation sidebar */
+.dark aside.bg-slate-900 {
+  background-color: #030712 !important;
+  border-right: 1px solid #111827 !important;
+}
+
+.dark aside .border-slate-800 {
+  border-color: #111827 !important;
+}
+
+.dark aside .bg-slate-950\/20 {
+  background-color: rgba(2, 6, 23, 0.4) !important;
+}
+
+/* Interactive elements: Inputs, Selects, Buttons */
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #1f2937 !important;
+  border-color: #374151 !important;
+  color: #f9fafb !important;
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: #2563eb !important; /* blue-600 */
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #6b7280 !important;
+}
+
+.dark option {
+  background-color: #111827 !important;
+  color: #f9fafb !important;
+}
+
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-100:hover,
+.dark .hover\:bg-slate-100\/80:hover {
+  background-color: #1f2937 !important;
+}
+
+/* Hover active state for white buttons */
+.dark .bg-white.hover\:bg-slate-50:hover {
+  background-color: #1f2937 !important;
+}
+
+/* Badges and tags in dark mode */
+.dark .bg-blue-50,
+.dark .bg-blue-100 {
+  background-color: rgba(6, 78, 59, 0.25) !important;
+  color: #34d399 !important;
+}
+.dark .text-blue-700, 
+.dark .text-blue-800 {
+  color: #34d399 !important;
+}
+
+.dark .bg-rose-50,
+.dark .bg-rose-100 {
+  background-color: rgba(159, 18, 57, 0.25) !important;
+  color: #f87171 !important;
+}
+.dark .text-rose-700, 
+.dark .text-rose-800,
+.dark .text-rose-600 {
+  color: #f87171 !important;
+}
+
+.dark .bg-amber-50,
+.dark .bg-amber-100 {
+  background-color: rgba(120, 53, 4, 0.25) !important;
+  color: #fbbf24 !important;
+}
+.dark .text-amber-700, 
+.dark .text-amber-800 {
+  color: #fbbf24 !important;
+}
+
+.dark .bg-blue-50,
+.dark .bg-blue-100 {
+  background-color: rgba(30, 58, 138, 0.25) !important;
+  color: #60a5fa !important;
+}
+.dark .text-blue-700, 
+.dark .text-blue-800 {
+  color: #60a5fa !important;
+}
+
+/* shadow classes */
+.dark .shadow-xs,
+.dark .shadow-sm,
+.dark .shadow-md,
+.dark .shadow-lg,
+.dark .shadow-xl {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Custom scrollbars for a highly polished UI */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Print optimizations for printing attendance sheets */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-card {
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: none !important;
+  }
+}
+
